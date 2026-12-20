@@ -4,6 +4,8 @@ SplitMate helps friends, roommates, college students and travelling groups share
 
 It is plain HTML, CSS and vanilla JavaScript. There is no backend and no build step. All data is stored in your browser's LocalStorage.
 
+Link:  https://debasishsj.github.io/SplitMate/
+
 ## Quick start
 
 1. Keep these four files together in one folder:
