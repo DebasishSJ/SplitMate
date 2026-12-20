@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SplitMate – Group Expense Splitter</title>
+  <meta name="description" content="Split bills with friends, roommates and travel groups. See who owes whom and settle up with the fewest payments.">
+  <meta name="theme-color" content="#16a34a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2316a34a'/%3E%3Cpath d='M9 12h14M9 20h14M19 8l4 4-4 4M13 16l-4 4 4 4' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    /* Apply the saved theme before first paint to avoid a light/dark flash. */
+    try {
+      var s = JSON.parse(localStorage.getItem('splitmate:v1') || '{}');
+      var dark = s.prefs && typeof s.prefs.dark === 'boolean' ? s.prefs.dark : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Desktop sidebar -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#/dashboard">
+        <span class="brand-mark" data-icon="split"></span>
+        <span class="brand-name">SplitMate</span>
+      </a>
+      <nav class="nav">
+        <a href="#/dashboard" data-nav="dashboard"><span data-icon="home"></span>Dashboard</a>
+        <a href="#/groups" data-nav="groups"><span data-icon="users"></span>Groups</a>
+        <a href="#/activity" data-nav="activity"><span data-icon="list"></span>Activity</a>
+        <a href="#/settings" data-nav="settings"><span data-icon="settings"></span>Settings</a>
+      </nav>
+      <div class="sidebar-foot">
+        <button type="button" class="btn primary block" data-action="new-expense"><span data-icon="plus"></span>Add expense</button>
+        <button type="button" class="theme-btn" data-action="toggle-theme" aria-label="Toggle dark mode">
+          <span class="ico-moon" data-icon="moon"></span><span class="ico-sun" data-icon="sun"></span>
+          <span class="theme-label"></span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <!-- Mobile top bar -->
+      <header class="topbar">
+        <a class="brand" href="#/dashboard">
+          <span class="brand-mark" data-icon="split"></span>
+          <span class="brand-name">SplitMate</span>
+        </a>
+        <button type="button" class="icon-btn" data-action="toggle-theme" aria-label="Toggle dark mode">
+          <span class="ico-moon" data-icon="moon"></span><span class="ico-sun" data-icon="sun"></span>
+        </button>
+      </header>
+      <main id="view" class="content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Mobile bottom navigation -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="#/dashboard" data-nav="dashboard"><span data-icon="home"></span><small>Home</small></a>
+    <a href="#/groups" data-nav="groups"><span data-icon="users"></span><small>Groups</small></a>
+    <button type="button" class="fab" data-action="new-expense" aria-label="Add expense"><span data-icon="plus"></span></button>
+    <a href="#/activity" data-nav="activity"><span data-icon="list"></span><small>Activity</small></a>
+    <a href="#/settings" data-nav="settings"><span data-icon="settings"></span><small>Settings</small></a>
+  </nav>
+
+  <dialog id="modal"></dialog>
+  <dialog id="confirm"></dialog>
+  <div id="toasts" aria-live="polite"></div>
+
+  <noscript><p style="padding:24px;font-family:sans-serif">SplitMate needs JavaScript to run. Please enable it in your browser.</p></noscript>
+
+  <script src="logic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
